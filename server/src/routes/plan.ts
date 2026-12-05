@@ -1,10 +1,11 @@
 import {Router, type Request, type Response} from "express"
 import { prisma } from "../lib/prisma"
+import { generateWorkoutPlan } from "../lib/ai"
 
 export const planRouter = Router()
 
 
-planRouter.get('/generate', async (req: Request, res: Response) => {
+planRouter.post('/generate', async (req: Request, res: Response) => {
     try {
         const { userId } = req.body
 
@@ -28,6 +29,14 @@ planRouter.get('/generate', async (req: Request, res: Response) => {
 
         const newVersion = latestPlan ? latestPlan.version + 1 : 1
         let planJson = {}
+
+        try {
+            planJson = await generateWorkoutPlan(profile)
+        } catch (error) {
+            console.error('Error generating plan:', error)
+            return res.status(500).json({ message: 'Failed to generate plan' })
+        }
+
 
         const planText = JSON.stringify(planJson, null, 2)
 

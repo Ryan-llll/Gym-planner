@@ -6,6 +6,7 @@ import { useState } from "react"
 import { ArrowRight, Loader2 } from "lucide-react"
 import { Button } from "../components/ui/Button"
 import type { UserProfile } from "../types"
+import { useNavigate } from "react-router-dom"
 
 
 
@@ -52,7 +53,7 @@ const splitOptions = [
 
 
 export default function Onboarding() {
-    const {user,saveProfile} = useAuth()
+    const {user,saveProfile, generatePlan} = useAuth()
     const [formData, setFormData] = useState({
         goal: 'bulk',
         experience: 'intermediate',
@@ -64,6 +65,7 @@ export default function Onboarding() {
 
         const [isGenerating, setIsGenerating] = useState(false)
         const [error, setError] = useState('')
+        const navigate = useNavigate()
 
     function updateForm( field: string, value: string) {
         setFormData((prev) => ({ ...prev, [field]: value }))
@@ -89,6 +91,8 @@ export default function Onboarding() {
     try {
         await saveProfile(profile)
         setIsGenerating(true)
+        await generatePlan()
+        navigate('/profile')
         } catch (error) {
             setError('Failed to save profile. Please try again.')
             setIsGenerating(false)
