@@ -1,11 +1,16 @@
 import type { User } from "@neondatabase/neon-js/auth/types";
 import { createContext, useState,useEffect, type ReactNode, useContext } from "react";
 import { neon } from "../lib/neon"
+import type { UserProfile } from "../types";
+import { api } from "../lib/api";
 
 
 interface AuthContextType {
     user:User | null
     isLoading: boolean
+    saveProfile: (profileData: Omit<UserProfile, 'userId' | 'updatedAt'>,
+
+    ) => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
@@ -14,6 +19,7 @@ const AuthContext = createContext<AuthContextType | null>(null)
 export default function AuthProvider ({children}: {children: ReactNode}){
     const [neonUser, setNeonUser] = useState<any>(null)
     const [isLoading, setIsLoading] = useState(true)
+
 
     useEffect(() => {
         async function loadUser() {
@@ -25,17 +31,26 @@ export default function AuthProvider ({children}: {children: ReactNode}){
             setNeonUser(null)
         } 
     } catch (err) {
-        setNeonUser(null);
+        setNeonUser(null)
     } finally {
-        setIsLoading(false);
+        setIsLoading(false)
     }
     
   }
 
-  loadUser();
-}, []);
+  loadUser()
+}, [])
 
-return <AuthContext.Provider value={{user: neonUser, isLoading}}>{children}</AuthContext.Provider>;
+
+async function saveProfile(profileData: Omit<UserProfile, 'userId' | 'updatedAt'>) {
+    if (!neonUser) {
+        throw new Error("User is not authenticated")
+    }
+
+    await api.saveProfile(neonUser.id, profileData)
+}
+
+return <AuthContext.Provider value={{user: neonUser, isLoading, saveProfile}}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

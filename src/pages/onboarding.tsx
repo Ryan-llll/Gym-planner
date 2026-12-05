@@ -3,8 +3,9 @@ import { useAuth } from "../context/AuthContext"
 import { Card } from "../components/ui/Card"
 import { Select } from "../components/ui/Select"
 import { useState } from "react"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Loader2 } from "lucide-react"
 import { Button } from "../components/ui/Button"
+import type { UserProfile } from "../types"
 
 
 
@@ -51,7 +52,7 @@ const splitOptions = [
 
 
 export default function Onboarding() {
-    const {user} = useAuth()
+    const {user,saveProfile} = useAuth()
     const [formData, setFormData] = useState({
         goal: 'bulk',
         experience: 'intermediate',
@@ -61,6 +62,9 @@ export default function Onboarding() {
         split: 'push_pull_legs',
     })
 
+        const [isGenerating, setIsGenerating] = useState(false)
+        const [error, setError] = useState('')
+
     function updateForm( field: string, value: string) {
         setFormData((prev) => ({ ...prev, [field]: value }))
     }
@@ -69,6 +73,27 @@ export default function Onboarding() {
 
     async function handleQuestionnaire(e: React.SubmitEvent) {
         e.preventDefault()
+
+    
+
+
+    const profile: Omit<UserProfile, 'userId' | 'updatedAt'> = {
+        goal: formData.goal as UserProfile['goal'],
+        experience: formData.experience as UserProfile['experience'],
+        days: parseInt(formData.days),
+        sessions: parseInt(formData.sessionLength),
+        equipment: formData.equipment as UserProfile['equipment'],
+        split: formData.split as UserProfile['split'],
+    }
+
+    try {
+        await saveProfile(profile)
+        setIsGenerating(true)
+        } catch (error) {
+            setError('Failed to save profile. Please try again.')
+            setIsGenerating(false)
+        }
+
     }
 
 
@@ -82,7 +107,7 @@ export default function Onboarding() {
             <div className="max-w-xl mx-auto">
 
 
-            <Card variant='bordered' className="p-6">
+            {!isGenerating? <Card variant='bordered' className="p-6">
                 <h1 className="text-2xl font-semibold mb-4">Tell Us About Yourself</h1>
                 <p className="text-muted mb-6">Help us create the perfect plan for you.</p>
                 <form onSubmit={handleQuestionnaire} className="flex flex-col gap-4">
@@ -134,7 +159,14 @@ export default function Onboarding() {
                     Generate Plan <ArrowRight className="w-4 h-4" />
                 </Button>
                 </form>
-            </Card>
+            </Card> :(
+                <Card variant='bordered' className="p-6 flex flex-col items-center gap-4">
+                    <Loader2 className="w-12 h-12 text-accent animate-spin" />
+                    <h1 className="text-2xl font-semibold">Generating Your Plan</h1>
+                    <p className="text-muted text-center">Our AI is generating Your personalized plan...</p>
+                </Card>
+            )}
+            
 
             </div>
          </div>

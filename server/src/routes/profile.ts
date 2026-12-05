@@ -1,4 +1,5 @@
-import {Router, type Request, type Response} from "express";
+import {Router, type Request, type Response} from "express"
+import { prisma } from "../lib/prisma"
 
 export const profileRouter = Router();
 
@@ -16,7 +17,7 @@ profileRouter.post('/', async (req: Request, res: Response) => {
             goal,
             experience,
             days,
-            sessionLength,
+            sessions,
             equipment,
             split
         } = profileData
@@ -25,7 +26,7 @@ profileRouter.post('/', async (req: Request, res: Response) => {
             !goal ||
             !experience ||
             !days ||
-            !sessionLength ||
+            !sessions ||
             !equipment ||
             !split
         ) {
@@ -33,7 +34,27 @@ profileRouter.post('/', async (req: Request, res: Response) => {
         }
         
 
-
+        await prisma.user_profile.upsert({
+            where: { userId: userId },
+            update: {
+                goal,
+                experience,
+                days: parseInt(days),
+                sessions: parseInt(sessions),
+                equipment,
+                split
+            },
+            create: {
+                userId: userId,
+                goal,
+                experience,
+                days: parseInt(days),
+                sessions: parseInt(sessions),
+                equipment,
+                split
+            }
+        })
+        res.status(200).json({ msg: 'success' })
     } catch (error) {
         console.error('Error saving profile:', error)
         res.status(500).json({ message: 'Failed to save' })
