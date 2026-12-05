@@ -1,8 +1,11 @@
 import { RedirectToSignIn, SignedIn } from "@neondatabase/neon-js/auth/react"
 import { useAuth } from "../context/AuthContext"
-import { Card } from "../components/ui/card"
+import { Card } from "../components/ui/Card"
 import { Select } from "../components/ui/Select"
 import { useState } from "react"
+import { ArrowRight } from "lucide-react"
+import { Button } from "../components/ui/Button"
+
 
 
 const goalOptions = [
@@ -63,6 +66,12 @@ export default function Onboarding() {
     }
 
 
+
+    async function handleQuestionnaire(e: React.SubmitEvent) {
+        e.preventDefault()
+    }
+
+
     if (!user) {
         return <RedirectToSignIn />
     }
@@ -76,7 +85,7 @@ export default function Onboarding() {
             <Card variant='bordered' className="p-6">
                 <h1 className="text-2xl font-semibold mb-4">Tell Us About Yourself</h1>
                 <p className="text-muted mb-6">Help us create the perfect plan for you.</p>
-                <form className="flex flex-col gap-4">
+                <form onSubmit={handleQuestionnaire} className="flex flex-col gap-4">
                  <Select
                     id="Goal"                     
                     label="What is your main goal?"
@@ -121,9 +130,9 @@ export default function Onboarding() {
                     value={formData.split}
                     onChange={(e) => updateForm('split', e.target.value)}
                 />
-                <button type="submit" className="bg-primary text-white py-2 px-4 rounded-lg mt-4 hover:bg-primary-dark transition-colors">
-                    Submit
-                </button>
+                <Button type="submit" className="flex-1 gap-2 py-3">
+                    Generate Plan <ArrowRight className="w-4 h-4" />
+                </Button>
                 </form>
             </Card>
 
