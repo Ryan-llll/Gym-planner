@@ -12,7 +12,7 @@ export default function Profile() {
 
   if (!user && !isLoading) {
     return <Navigate to="/auth/sign-in" replace />;
-  }
+  } 
 
   if (isLoading) {
     return <div style={{ paddingTop: "120px", color: "#fafafa" }}>Loading...</div>;

@@ -9,7 +9,7 @@ async function post(path: string, body: object) {
         },
         body: JSON.stringify(body),
     });
-
+ 
     if (!res.ok) {
         throw new Error(
             (await res.json()).message || "An error occurred"

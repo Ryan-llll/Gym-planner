@@ -4,7 +4,7 @@ import { neon } from "../lib/neon"
 import type { trainingPlan, UserProfile } from "../types";
 import { api } from "../lib/api";
 
-
+ 
 interface AuthContextType {
     user:User | null
     plan: trainingPlan | null

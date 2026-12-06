@@ -1,8 +1,8 @@
-import OpenAI from "openai";
-import dotenv from "dotenv";
-import { trainingPlan, userProfile } from "../../types";
+import OpenAI from "openai"
+import dotenv from "dotenv"
+import { trainingPlan, userProfile } from "../../types"
 
-dotenv.config();
+dotenv.config()
 
 export async function generateWorkoutPlan(
   profileData: userProfile | Record<string, any>
@@ -18,7 +18,7 @@ export async function generateWorkoutPlan(
 
   const apiKey = process.env.OPEN_ROUTER_API_KEY;
   if (!apiKey) {
-    throw new Error("OpenAI API key is not set in environment variables.");
+    throw new Error("OpenAI API key is not set in environment variables.")
   }
 
   const openai = new OpenAI({
@@ -50,13 +50,13 @@ export async function generateWorkoutPlan(
 
     const content = completion.choices[0].message?.content;
     if (!content) {
-      throw new Error("No content returned from the API.");
+      throw new Error("No content returned from the API.")
     }
-    const planData = JSON.parse(content);
-    return formatPlanResponse(planData, normalizedProfileData);
+    const planData = JSON.parse(content)
+    return formatPlanResponse(planData, normalizedProfileData)
   } catch (error) {
-    console.error("Error generating workout plan:", error);
-    throw new Error("Failed to generate workout plan.");
+    console.error("Error generating workout plan:", error)
+    throw new Error("Failed to generate workout plan.")
   }
 }
 

@@ -11,7 +11,7 @@ planRouter.post('/generate', async (req: Request, res: Response) => {
 
         if (!userId) {
             return res.status(400).json({ message: 'User ID is required' })
-        }
+        } 
 
         const profile = await prisma.user_profile.findUnique({
             where: { userId: userId }
