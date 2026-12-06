@@ -60,3 +60,38 @@ planRouter.post('/generate', async (req: Request, res: Response) => {
         res.status(500).json({ message: 'Failed to generate plan' })
     }
 })  
+
+
+
+planRouter.get('/current', async (req: Request, res: Response) => {
+
+    try {
+        const userId = req.query.userId as string
+
+        if (!userId) {
+            return res.status(400).json({ message: 'User ID is required' })
+        }
+
+        const plan = await prisma.training_plan.findFirst({
+            where: { userId: userId },
+            orderBy: { createdAt: 'desc' },
+        })
+        
+        if (!plan) {
+            return res.status(404).json({ message: 'No plan found for this user' })
+        }
+
+        res.status(200).json({
+            id: plan.id,
+            userId: plan.userId,
+            plan_json: plan.plan_json,
+            plan_text: plan.plan_text,
+            version: plan.version,
+            createdAt: plan.createdAt,
+        })
+
+    } catch (error) {
+        console.error('Error fetching current plan:', error)
+        res.status(500).json({ message: 'Failed to fetch current plan' })
+    }
+})

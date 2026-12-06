@@ -19,7 +19,16 @@ async function post(path: string, body: object) {
 }
 
 
-async function get() {}
+async function get(path: string) {
+    const res = await fetch(`${BASE_URL}/api${path}`)
+    if (!res.ok) {
+        throw new Error(
+            (await res.json()).catch(() => ({ message: "An error occurred" })).message
+        )
+    }
+    return res.json()
+}
+
 export const api = {
     saveProfile: (
         userId:string, 
@@ -33,6 +42,10 @@ export const api = {
     ) => {
         return post("/plan/generate", {userId})
     },
+
+    getCurrentPlan: (userId:string) => {
+        return get(`/plan/current?userId=${userId}`)
+    }
 
 }
 

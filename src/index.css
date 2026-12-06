@@ -16,6 +16,7 @@
 :root {
   --accent: #359ce6;
   --muted: #a1a1aa;
+  --neon-foreground: #fafafa;
 }
 
 @layer base {
