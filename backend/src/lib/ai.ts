@@ -84,7 +84,7 @@ function formatPlanResponse(
         sets: exercise.sets || 3,
         reps: exercise.reps || "10-12",
         rest: exercise.rest || "60s",
-        rpe: exercise.rpe || 8,
+        rpe: Number(exercise.rpe) || 8,
         notes: exercise.notes || "",
       })),
     })),
@@ -130,7 +130,7 @@ function buildPrompt(profile: userProfile): string {
         The plan should include:
 - A detailed overview of the plan, including the goal, frequency, split, and any additional notes.
 - A weekly schedule with each day labeled (e.g., Day 1, Day 2, etc.), specifying the focus of the workout (e.g., upper body, lower body, full body) and a list of exercises for that day.
-- For each exercise, provide the name, number of sets, reps (or duration), rest period between sets, target RPE (1-10 scale), and any relevant notes or tips.
+- For each exercise, provide the name, number of sets, reps (or duration), rest period between sets, target RPE (MUST vary between 6 and 9: use 8-9 for heavy compound lifts and 6-7 for isolation/accessory exercises—do NOT use 8 for every exercise), and any relevant notes or tips.
 
         Format the output as a JSON object with the following structure:
         {
