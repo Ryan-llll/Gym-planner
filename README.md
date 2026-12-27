@@ -1,16 +1,23 @@
 # Gym Planner
 
-Workout & split planner with progressive overload tracking.
+Full-stack workout & split planner with progressive overload tracking.
 
 **Live:** https://gym-planner-taupe.vercel.app/
 
 ## Stack
-React · TypeScript · Vite · Tailwind CSS · Vercel
+React · TypeScript · Vite · Node.js · Express · Vercel
 
 ## Run Locally
+**Terminal 1 — Backend:**
 ```bash
-git clone https://github.com/Ryan-llll/Gym-planner.git
-cd Gym-planner
+cd backend
+npm install
+npm run dev
+```
+
+**Terminal 2 — Frontend:**
+```bash
+cd frontend
 npm install
 npm run dev
 ```
